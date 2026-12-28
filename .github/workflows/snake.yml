@@ -20,14 +20,14 @@ jobs:
     steps:
       # 👾 Arcades do abozanona (pacman + variantes) -> dist/<jogo>-contribution-graph[-dark].svg
       - name: Generate arcade SVGs (pacman & friends)
-        uses: abozanona/pacman-contribution-graph@main
+        uses: abozanona/pacman-contribution-graph@bc7765a57df09cd9ad4fafa082319d91fbc6bd68 # main em 2026-12-23
         with:
           github_user_name: ${{ github.repository_owner }}
           games: 'pacman,breakout,galaga,puzzle-bobble,bomberman,minesweeper'
 
       # 🐍 Cobrinha laranja do Platane -> dist/github-contribution-grid-snake[-dark].svg
       - name: Generate snake SVG (orange)
-        uses: Platane/snk@v3
+        uses: Platane/snk@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3.5.0
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
@@ -61,7 +61,7 @@ jobs:
           cp "$DARK"  dist/today-dark.svg
 
       - name: Push to output branch
-        uses: crazy-max/ghaction-github-pages@v4
+        uses: crazy-max/ghaction-github-pages@df5cc2bfa78282ded844b354faee141f06b41865 # v4.2.0
         with:
           target_branch: output
           build_dir: dist
